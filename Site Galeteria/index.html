@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeteria Caxias | Tradição e Sabor</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            cream: '#f5f5f0',
+                            olive: '#5A5A40',
+                            rust: '#8B4513',
+                            ink: '#1c1c1c',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --brand-cream: #f5f5f0;
+            --brand-olive: #5A5A40;
+            --brand-ink: #1c1c1c;
+        }
+
+        body {
+            background-color: var(--brand-cream);
+            color: var(--brand-ink);
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        ::selection {
+            background-color: var(--brand-olive);
+            color: white;
+        }
+        
+        .pill-image {
+            border-radius: 9999px;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(28, 28, 28, 0.7);
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+            text-underline-offset: 8px;
+        }
+
+        .nav-link:hover {
+            color: var(--brand-olive);
+            text-decoration: underline;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .spinner {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-brand-cream/80 backdrop-blur-md border-b border-brand-ink/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="text-2xl font-bold tracking-tight cursor-pointer font-serif" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                Galeteria <span class="text-brand-olive font-medium">Caxias</span>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#hero" class="nav-link">O Galeto</a>
+                <a href="#menu" class="nav-link">Menu</a>
+                <a href="#gallery" class="nav-link">Galeria</a>
+                <a href="#contact" class="nav-link">Contato</a>
+                <a href="#contact" class="px-6 py-2 bg-brand-olive text-white rounded-full text-sm font-medium hover:bg-brand-olive/90 transition-all shadow-lg shadow-brand-olive/20">
+                    Reservar
+                </a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button class="md:hidden text-brand-ink" onclick="toggleMenu()">
+                <i data-lucide="menu" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-brand-cream border-b border-brand-ink/5 px-6 py-8 flex flex-col gap-6 shadow-xl">
+            <a href="#hero" onclick="toggleMenu()" class="text-lg font-serif text-brand-ink">O Galeto</a>
+            <a href="#menu" onclick="toggleMenu()" class="text-lg font-serif text-brand-ink">Menu</a>
+            <a href="#gallery" onclick="toggleMenu()" class="text-lg font-serif text-brand-ink">Galeria</a>
+            <a href="#contact" onclick="toggleMenu()" class="text-lg font-serif text-brand-ink">Contato</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-40 pb-20 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="fade-in">
+                <span class="text-brand-olive font-medium tracking-[0.3em] uppercase text-xs mb-4 block">
+                    Tradição Italiana desde 1991
+                </span>
+                <h1 class="text-6xl md:text-8xl font-bold leading-tight mb-8">
+                    A Essência do <br />
+                    <span class="italic font-normal text-brand-rust">Galeto ao Primo Canto</span>
+                </h1>
+                <p class="text-lg text-brand-ink/70 max-w-lg mb-10 leading-relaxed">
+                    O autêntico sabor da Serra Gaúcha, preparado com carinho e tradição. 
+                    Nossas receitas são passadas de geração em geração para trazer à sua mesa 
+                    o melhor da gastronomia ítalo-brasileira.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#menu" class="px-8 py-4 bg-brand-olive text-white rounded-full font-medium hover:scale-105 active:scale-95 transition-all text-lg shadow-xl shadow-brand-olive/30 block text-center">
+                        Conheça o Cardápio
+                    </a>
+                    <a href="#contact" class="px-8 py-4 border-2 border-brand-olive text-brand-olive rounded-full font-medium hover:bg-brand-olive hover:text-white transition-all text-lg block text-center">
+                        Falar com a gente
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative fade-in" style="animation-delay: 0.2s;">
+                <div class="relative z-10">
+                    <img 
+                        src="https://framerusercontent.com/images/regenerated_image_1778292583432.png" 
+                        alt="Galeto Assado" 
+                        class="pill-image w-full shadow-2xl"
+                        onerror="this.src='/src/assets/images/regenerated_image_1778292583432.png'"
+                    />
+                </div>
+                <!-- Decorative dots -->
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-zinc-200 rounded-full -z-0 blur-2xl opacity-50"></div>
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-olive/20 rounded-full -z-0 blur-2xl opacity-50"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="space-y-4 fade-in">
+                    <div class="w-16 h-16 bg-brand-cream rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-serif text-brand-olive font-bold">01</span>
+                    </div>
+                    <h3 class="text-2xl font-bold">Produção Local</h3>
+                    <p class="text-brand-ink/60">Ingredientes selecionados de produtores locais para garantir o frescor absoluto.</p>
+                </div>
+                <div class="space-y-4 fade-in" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-brand-cream rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-serif text-brand-olive font-bold">02</span>
+                    </div>
+                    <h3 class="text-2xl font-bold">Tradição</h3>
+                    <p class="text-brand-ink/60">Nosso tempero é único, passado de geração em geração e aperfeiçoado por décadas.</p>
+                </div>
+                <div class="space-y-4 fade-in" style="animation-delay: 0.4s;">
+                    <div class="w-16 h-16 bg-brand-cream rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-serif text-brand-olive font-bold">03</span>
+                    </div>
+                    <h3 class="text-2xl font-bold">Ambiente Familiar</h3>
+                    <p class="text-brand-ink/60">Um lugar onde você se sente em casa, ideal para momentos inesquecíveis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 fade-in">
+                <h2 class="text-5xl md:text-6xl font-bold mb-6">Nosso Cardápio</h2>
+                <div class="w-24 h-1 bg-brand-olive mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+                <!-- Food Menu -->
+                <div class="space-y-12">
+                    <div class="fade-in">
+                        <h3 class="text-3xl font-bold mb-8 italic border-b border-brand-ink/10 pb-4">Rodízio Completo</h3>
+                        <div class="space-y-6 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-olive/10 shadow-sm relative overflow-hidden group">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-brand-olive/5 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-150 duration-700"></div>
+                            <div class="relative z-10">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h4 class="text-2xl font-bold text-brand-olive mb-1">Experiência Tradicional</h4>
+                                        <p class="text-sm text-brand-ink/50 italic">Servido à vontade</p>
+                                    </div>
+                                </div>
+                                <p class="text-brand-ink/70 leading-relaxed mb-6">
+                                    Uma verdadeira jornada gastronômica que inclui <span class="font-bold text-brand-ink">todos os itens do nosso cardápio</span>, servidos em sequência para que você aprecie cada sabor no seu tempo.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-brand-olive/10 text-brand-olive text-xs font-bold rounded-full uppercase tracking-wider">Sopa de Capeletti</span>
+                                    <span class="px-3 py-1 bg-brand-olive/10 text-brand-olive text-xs font-bold rounded-full uppercase tracking-wider">Galeto</span>
+                                    <span class="px-3 py-1 bg-brand-olive/10 text-brand-olive text-xs font-bold rounded-full uppercase tracking-wider">Espaguete</span>
+                                    <span class="px-3 py-1 bg-brand-olive/10 text-brand-olive text-xs font-bold rounded-full uppercase tracking-wider">Risoto</span>
+                                    <span class="px-3 py-1 bg-brand-olive/10 text-brand-olive text-xs font-bold rounded-full uppercase tracking-wider">Polenta</span>
+                                    <span class="px-3 py-1 bg-brand-olive/10 text-brand-olive text-xs font-bold rounded-full uppercase tracking-wider">Salada</span>
+                                    <span class="px-3 py-1 bg-brand-olive/10 text-brand-olive text-xs font-bold rounded-full uppercase tracking-wider">Tortéi</span>
+                                    <span class="px-3 py-1 bg-brand-olive/10 text-brand-olive text-xs font-bold rounded-full uppercase tracking-wider">Maionese</span>
+                                    <span class="px-3 py-1 bg-brand-olive/10 text-brand-olive text-xs font-bold rounded-full uppercase tracking-wider">Costelinhas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in" style="animation-delay: 0.2s;">
+                        <h3 class="text-3xl font-bold mb-8 italic border-b border-brand-ink/10 pb-4">Cardápio</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Galeto ao Primo Canto</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Espaguete ao molho de moela</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Polenta recheada c/queijo</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Risoto de Frango</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Maionese de batata</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Sopa de Capeletti ao Brôdo</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Costelinhas de Porco</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Tortéi de Abóbora</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Salada Verde</h4></div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in" style="animation-delay: 0.4s;">
+                        <h3 class="text-3xl font-bold mb-8 italic border-b border-brand-ink/10 pb-4">Sobremesas</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Sagú de vinho tinto</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Pudim de Leite Condensado</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Creme de Papaia</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Petit Gâteau</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Mousse de maracujá</h4></div>
+                            <div class="flex justify-between items-end border-b border-dashed border-brand-ink/20 pb-2"><h4 class="text-lg font-medium">Strogonoff de nozes</h4></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Image Collage -->
+                <div class="grid grid-cols-2 gap-4 h-fit self-start fade-in" style="animation-delay: 0.3s;">
+                    <div class="bg-brand-cream/40 rounded-3xl overflow-hidden flex items-center justify-center p-2 shadow-inner">
+                        <img src="https://framerusercontent.com/images/regenerated_image_1778292581480.png" alt="Massa" class="w-full h-auto object-contain rounded-2xl" onerror="this.src='/src/assets/images/regenerated_image_1778292581480.png'">
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-brand-cream/40 rounded-3xl overflow-hidden flex items-center justify-center p-2 shadow-inner">
+                            <img src="https://framerusercontent.com/images/regenerated_image_1778292585422.png" alt="Polenta" class="w-full h-auto object-contain rounded-2xl" onerror="this.src='/src/assets/images/regenerated_image_1778292585422.png'">
+                        </div>
+                        <div class="bg-brand-cream/40 rounded-3xl overflow-hidden flex items-center justify-center p-2 shadow-inner">
+                            <img src="https://framerusercontent.com/images/regenerated_image_1778292587382.png" alt="Salada" class="w-full h-auto object-contain rounded-2xl" onerror="this.src='/src/assets/images/regenerated_image_1778292587382.png'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-brand-ink text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div class="fade-in">
+                    <h2 class="text-5xl md:text-7xl font-bold italic">Galeria de Sabores</h2>
+                </div>
+                <p class="max-w-xs text-white/50 text-sm italic fade-in">Um vislumbre do que espera por você.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="aspect-square overflow-hidden rounded-2xl group cursor-crosshair fade-in">
+                    <img src="https://framerusercontent.com/images/regenerated_image_1778291081076.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-2xl group cursor-crosshair fade-in" style="animation-delay: 0.1s;">
+                    <img src="https://framerusercontent.com/images/regenerated_image_1778291082817.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-2xl group cursor-crosshair fade-in" style="animation-delay: 0.2s;">
+                    <img src="https://framerusercontent.com/images/regenerated_image_1778291083688.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-2xl group cursor-crosshair fade-in" style="animation-delay: 0.3s;">
+                    <img src="https://framerusercontent.com/images/regenerated_image_1778291084500.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-2xl group cursor-crosshair fade-in" style="animation-delay: 0.4s;">
+                    <img src="https://framerusercontent.com/images/regenerated_image_1778291080196.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-2xl group cursor-crosshair fade-in" style="animation-delay: 0.5s;">
+                    <img src="https://framerusercontent.com/images/regenerated_image_1778292589254.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-2xl group cursor-crosshair fade-in" style="animation-delay: 0.6s;">
+                    <img src="https://framerusercontent.com/images/regenerated_image_1778292590945.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-2xl group cursor-crosshair fade-in" style="animation-delay: 0.7s;">
+                    <img src="https://framerusercontent.com/images/regenerated_image_1778292592524.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-brand-cream border border-brand-ink/5 rounded-[3rem] p-12 md:p-20 shadow-2xl relative overflow-hidden fade-in">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-olive/5 rounded-full blur-3xl -mr-32 -mt-32"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                    <div>
+                        <h2 class="text-5xl font-bold mb-8">Reserve sua mesa</h2>
+                        <p class="text-brand-ink/70 mb-12 text-lg">
+                            Estamos prontos para receber você e sua família para uma experiência inesquecível.
+                            Entre em contato por telefone ou visite-nos.
+                        </p>
+
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm text-brand-olive">
+                                    <i data-lucide="map-pin"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Localização</h4>
+                                    <p class="text-brand-ink/60">Avenida Comendador Franco, 3077 <br />Curitiba - PR</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm text-brand-olive">
+                                    <i data-lucide="phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Telefone / WhatsApp</h4>
+                                    <p class="text-brand-ink/60 text-xl font-serif">(41) 3266-4443</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm text-brand-olive">
+                                    <i data-lucide="clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Horários</h4>
+                                    <p class="text-brand-ink/60">
+                                        Terça à Sábado: 11:30h - 14:30h | 19:00h - 22:30h<br />
+                                        Domingo: 11:00h - 15:30h
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm text-brand-olive">
+                                    <i data-lucide="instagram"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Siga-nos</h4>
+                                    <p class="text-brand-ink/60 underline cursor-pointer hover:text-brand-olive transition-colors">@galeteriacaxias</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-brand-ink/5 relative">
+                        <!-- Success View -->
+                        <div id="success-view" class="hidden absolute inset-0 bg-white/95 z-20 rounded-[2.5rem] flex flex-col items-center justify-center p-10 text-center">
+                            <div class="w-20 h-20 bg-brand-olive/10 rounded-full flex items-center justify-center mb-6">
+                                <i data-lucide="check" class="w-10 h-10 text-brand-olive" stroke-width="3"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-brand-ink">Solicitação Enviada!</h3>
+                            <p class="text-brand-ink/60 leading-relaxed">
+                                Recebemos seu pedido de reserva. Entraremos em contato em breve para confirmar.
+                            </p>
+                            <button onclick="resetForm()" class="mt-8 text-brand-olive font-bold hover:underline">
+                                Fazer outra reserva
+                            </button>
+                        </div>
+
+                        <form id="reserve-form" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 uppercase tracking-wider text-brand-ink/50">Nome Completo</label>
+                                <input type="text" id="nome" name="nome" class="w-full bg-brand-cream/50 border border-brand-ink/10 rounded-2xl p-4 focus:ring-2 focus:ring-brand-olive/20 outline-none transition-all">
+                                <p id="error-nome" class="text-red-500 text-xs mt-1 font-medium hidden">Nome é obrigatório</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 uppercase tracking-wider text-brand-ink/50">Telefone</label>
+                                <input type="tel" id="telefone" name="telefone" placeholder="(XX) XXXXX-XXXX" class="w-full bg-brand-cream/50 border border-brand-ink/10 rounded-2xl p-4 focus:ring-2 focus:ring-brand-olive/20 outline-none transition-all">
+                                <p id="error-telefone" class="text-red-500 text-xs mt-1 font-medium hidden">Telefone é obrigatório</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 uppercase tracking-wider text-brand-ink/50">Data</label>
+                                    <input type="date" id="data" name="data" class="w-full bg-brand-cream/50 border border-brand-ink/10 rounded-2xl p-4 focus:ring-2 focus:ring-brand-olive/20 outline-none transition-all">
+                                    <p id="error-data" class="text-red-500 text-xs mt-1 font-medium hidden">Data inválida</p>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 uppercase tracking-wider text-brand-ink/50">Pessoas</label>
+                                    <input type="number" id="pessoas" name="pessoas" value="2" min="1" class="w-full bg-brand-cream/50 border border-brand-ink/10 rounded-2xl p-4 focus:ring-2 focus:ring-brand-olive/20 outline-none transition-all">
+                                    <p id="error-pessoas" class="text-red-500 text-xs mt-1 font-medium hidden">Mínimo 1</p>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 uppercase tracking-wider text-brand-ink/50">Observações</label>
+                                <textarea id="observacoes" name="observacoes" class="w-full bg-brand-cream/50 border border-brand-ink/10 rounded-2xl p-4 h-32 focus:ring-2 focus:ring-brand-olive/20 outline-none transition-all"></textarea>
+                            </div>
+                            <button type="submit" id="submit-btn" class="w-full py-5 bg-brand-olive text-white rounded-2xl font-bold text-lg hover:bg-brand-olive/90 transition-all shadow-lg shadow-brand-olive/20 flex items-center justify-center gap-2">
+                                <span id="btn-text">Solicitar Reserva</span>
+                                <div id="btn-spinner" class="spinner hidden"></div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-brand-ink/5 py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-xl font-bold font-serif">
+                Galeteria <span class="text-brand-olive">Caxias</span>
+            </div>
+            <div class="flex gap-8 text-sm text-brand-ink/50 font-medium">
+                <span class="hover:text-brand-olive cursor-pointer transition-colors">Política de Privacidade</span>
+                <span class="hover:text-brand-olive cursor-pointer transition-colors">Trabalhe Conosco</span>
+                <span class="hover:text-brand-olive cursor-pointer transition-colors">© 2024 Galeteria Caxias</span>
+            </div>
+            <div class="flex gap-4">
+                <div class="w-10 h-10 rounded-full bg-brand-cream flex items-center justify-center hover:bg-brand-olive hover:text-white transition-all cursor-pointer">
+                    <i data-lucide="instagram" size="18"></i>
+                </div>
+                 <div class="w-10 h-10 rounded-full bg-brand-cream flex items-center justify-center hover:bg-brand-olive hover:text-white transition-all cursor-pointer">
+                    <i data-lucide="phone" size="18"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Responsive Menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            
+            // Re-render icon to swap menu/x if needed (since it's a static icon here, we handle swap manually)
+            const isHidden = menu.classList.contains('hidden');
+            icon.setAttribute('data-lucide', isHidden ? 'menu' : 'x');
+            lucide.createIcons();
+        }
+
+        // Form Logic
+        const form = document.getElementById('reserve-form');
+        const successView = document.getElementById('success-view');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnSpinner = document.getElementById('btn-spinner');
+
+        function resetForm() {
+            form.reset();
+            successView.classList.add('hidden');
+            // Reset errors
+            document.querySelectorAll('[id^="error-"]').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('input, select, textarea').forEach(el => el.classList.remove('border-red-500'));
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Basic Validation
+            let hasError = false;
+            const fields = ['nome', 'telefone', 'data', 'pessoas'];
+            
+            fields.forEach(field => {
+                const input = document.getElementById(field);
+                const errorEl = document.getElementById(`error-${field}`);
+                const value = input.value.trim();
+                
+                if (!value) {
+                    input.classList.add('border-red-500');
+                    errorEl.classList.remove('hidden');
+                    hasError = true;
+                } else {
+                    input.classList.remove('border-red-500');
+                    errorEl.classList.add('hidden');
+                }
+            });
+
+            if (hasError) return;
+
+            // Submit Simulation
+            submitBtn.disabled = true;
+            btnText.textContent = "Processando...";
+            btnSpinner.classList.remove('hidden');
+
+            try {
+                // Fetch simulation
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Show Success
+                successView.classList.remove('hidden');
+                lucide.createIcons(); // Refresh icons inside success view
+            } catch (err) {
+                alert("Ocorreu um erro. Tente novamente.");
+            } finally {
+                submitBtn.disabled = false;
+                btnText.textContent = "Solicitar Reserva";
+                btnSpinner.classList.add('hidden');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
